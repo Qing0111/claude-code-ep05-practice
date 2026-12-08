@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月光甜點室</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.notice { background: #222; color: #eee; font: 13px/1.6 "Microsoft JhengHei", sans-serif; padding: 5px 12px; text-align: center; }
+
+body { background: #fbfaf7; color: #1d1d1f; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+.layout { display: grid; grid-template-columns: 220px 1fr; max-width: 1040px; margin: 0 auto; min-height: 100vh; }
+aside { border-right: 1px solid #e3e0d8; padding: 56px 28px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: .12em; }
+.logo svg { width: 26px; height: 26px; }
+aside nav { margin-top: 42px; display: grid; gap: 14px; font-size: 14px; color: #6b6b6b; letter-spacing: .1em; }
+aside .open { margin-top: 42px; font-size: 13px; color: #6b6b6b; line-height: 1.9; }
+main { padding: 56px 56px 80px; }
+.lead { font-size: 15px; color: #555; line-height: 2; max-width: 520px; margin: 0 0 40px; }
+h2 { font-size: 15px; font-weight: 500; letter-spacing: .3em; color: #6b6b6b; margin: 0 0 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+td { padding: 16px 0; border-top: 1px solid #e3e0d8; }
+tr:last-child td { border-bottom: 1px solid #e3e0d8; }
+td.price { text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+.more { margin-top: 28px; background: none; border: 1px solid #1d1d1f; padding: 10px 22px; font: inherit; font-size: 14px; letter-spacing: .15em; cursor: pointer; }
+.more:hover { background: #1d1d1f; color: #fbfaf7; }
+footer { margin-top: 64px; font-size: 12px; color: #999; }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { border-right: 0; border-bottom: 1px solid #e3e0d8; padding: 28px 22px; }
+  aside nav, aside .open { margin-top: 18px; }
+  main { padding: 32px 22px 60px; }
+}
+
+</style>
+</head>
+<body>
+<div class="notice">教學練習用的虛構網頁：店名、商品、價格都是虛構的，不是真的店家。</div>
+<div class="layout">
+<aside>
+<div class="logo"><svg viewBox="0 0 26 26"><path d="M17 3a10 10 0 1 0 6 15A9 9 0 0 1 17 3z" fill="#1d1d1f"/></svg>月光甜點室</div>
+<nav><span>本週甜點</span><span>禮盒</span><span>店舖資訊</span></nav>
+<div class="open">營業時間<br>18:00 – 24:00<br>週一公休</div>
+</aside>
+<main>
+<p class="lead">晚上才開門的小甜點店。每天只做少量，賣完就提早打烊。</p>
+<h2>本週甜點</h2>
+<table id="menu">
+<tr><td>招牌巴斯克乳酪蛋糕（6 吋）</td><td class="price">NT$ 760</td></tr>
+<tr><td>伯爵茶司康</td><td class="price">NT$ 80</td></tr>
+<tr><td>蔓越莓司康</td><td class="price">NT$ 80</td></tr>
+<tr><td>抹茶生乳捲</td><td class="price">NT$ 420</td></tr>
+<tr><td>焦糖布丁</td><td class="price">NT$ 95</td></tr>
+</table>
+<button class="more" id="more-btn" type="button">看更多（禮盒）</button>
+<footer>月光甜點室｜教學練習用的虛構網頁：店名、商品、價格都是虛構的，不是真的店家。</footer>
+</main>
+</div>
+<script>
+// 禮盒等按下按鈕才去載入，只下載網頁原始碼看不到，CH03 示範要用瀏覽器點
+document.getElementById('more-btn').addEventListener('click', async function () {
+  this.textContent = '載入中…';
+  const gifts = await (await fetch('gifts.json')).json();
+  document.getElementById('menu').insertAdjacentHTML('beforeend',
+    gifts.map(g => `<tr><td>${g.name}</td><td class="price">${g.price}</td></tr>`).join(''));
+  this.remove();
+});
+</script>
+</body>
+</html>
