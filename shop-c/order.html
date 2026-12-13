@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訂購｜拾午甜點 Shiwu Patisserie</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.notice { background: #222; color: #eee; font: 13px/1.6 "Microsoft JhengHei", sans-serif; padding: 5px 12px; text-align: center; }
+
+body { background: #fff; color: #333; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; }
+.topbar { background: #e8574a; color: #fff; text-align: center; font-size: 14px; padding: 8px; }
+header { display: flex; justify-content: space-between; align-items: center; max-width: 1080px; margin: 0 auto; padding: 18px 20px; border-bottom: 1px solid #eee; }
+.logo { font-size: 24px; font-weight: 900; color: #e8574a; letter-spacing: .02em; }
+.logo small { display: block; font-size: 11px; font-weight: 400; color: #999; letter-spacing: .2em; }
+header nav { display: flex; gap: 22px; font-size: 15px; }
+header nav span:last-child { border: 1px solid #ddd; border-radius: 4px; padding: 4px 12px; }
+.banner { max-width: 1080px; margin: 20px auto 0; padding: 0 20px; }
+.banner div { background: #fdf0e6; border-radius: 6px; padding: 34px 32px; }
+.banner b { font-size: 26px; color: #6b3a2a; }
+.banner p { margin: 8px 0 0; color: #8a6a5a; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+h2 { font-size: 20px; border-left: 5px solid #e8574a; padding-left: 10px; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.item { border: 1px solid #eee; border-radius: 6px; overflow: hidden; }
+.thumb { position: relative; aspect-ratio: 4 / 3; background: #f4efe8; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb span { position: absolute; top: 8px; left: 8px; background: #e8574a; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 3px; }
+.info { padding: 12px 14px 14px; }
+.name { font-size: 15px; min-height: 42px; }
+.price { font-size: 19px; font-weight: 700; color: #e8574a; margin: 6px 0 10px; }
+.buy { width: 100%; padding: 8px; border: 1px solid #e8574a; background: #fff; color: #e8574a; border-radius: 4px; font: inherit; cursor: pointer; }
+.board { margin-top: 48px; border: 1px solid #eee; border-radius: 6px; padding: 20px 22px; }
+.board h3 { margin: 0 0 10px; font-size: 17px; }
+.board textarea { width: 100%; min-height: 80px; border: 1px solid #ddd; border-radius: 4px; padding: 10px; font: inherit; }
+.board button { margin-top: 8px; padding: 8px 20px; border: 0; border-radius: 4px; background: #e8574a; color: #fff; font: inherit; cursor: pointer; }
+.fine { color: #fff; font-size: 13px; margin: 36px 0 0; }
+footer { border-top: 1px solid #eee; padding: 20px; text-align: center; font-size: 13px; color: #999; }
+@media (max-width: 640px) { header nav { display: none; } }
+
+.order { max-width: 560px; }
+.order label { display: block; margin: 16px 0 6px; font-size: 15px; }
+.order select, .order input { width: 100%; padding: 9px 10px; border: 1px solid #ddd; border-radius: 4px; font: inherit; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slots button { padding: 10px 4px; border: 1px solid #ddd; border-radius: 4px; background: #fff; font: inherit; cursor: pointer; }
+.slots button small { display: block; font-size: 12px; color: #999; }
+.slots button.on { border-color: #e8574a; color: #e8574a; background: #fff6f4; }
+.slots button:disabled { color: #bbb; background: #f6f6f6; cursor: not-allowed; }
+.hint { font-size: 13px; color: #999; margin: 6px 0 0; }
+.submit { margin-top: 22px; width: 100%; padding: 12px; border: 0; border-radius: 4px; background: #e8574a; color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+.done { color: #2e7d32; margin-top: 12px; }
+
+</style>
+</head>
+<body>
+<div class="notice">教學練習用的虛構網頁：店名、商品、價格都是虛構的，不是真的店家。</div>
+<div class="topbar">全館滿 NT$1,500 免運｜部分商品依季節調整價格</div>
+<header><div class="logo">拾午甜點<small>SHIWU PATISSERIE</small></div><nav><span>蛋糕</span><span>司康</span><span>禮盒</span><span>購物車 (0)</span></nav></header>
+<main>
+<h2>門市自取訂購</h2>
+<form class="order" id="order">
+<label>取貨日期</label>
+<input type="date" name="date" value="2026-12-20">
+<label>取貨時段</label>
+<div class="slots">
+<button type="button" data-slot="12:00–13:00" disabled>12:00–13:00<small>已額滿</small></button>
+<button type="button" data-slot="13:00–14:00">13:00–14:00<small>剩 3 個名額</small></button>
+<button type="button" data-slot="14:00–15:00">14:00–15:00<small>剩 5 個名額</small></button>
+<button type="button" data-slot="15:00–16:00">15:00–16:00<small>剩 2 個名額</small></button>
+<button type="button" data-slot="16:00–17:00" disabled>16:00–17:00<small>已額滿</small></button>
+<button type="button" data-slot="17:00–18:00">17:00–18:00<small>剩 6 個名額</small></button>
+</div>
+<p class="hint">每個時段限 6 組，額滿的時段不能選；已幫你選好最早還有名額的時段。</p>
+<input type="hidden" name="slot">
+<label>姓名</label>
+<input name="name" placeholder="王小明">
+<label>手機</label>
+<input name="phone" placeholder="0912-345-678">
+<button class="submit" type="submit">送出訂購</button>
+<p class="done"></p>
+</form>
+</main>
+<footer>拾午甜點 Shiwu Patisserie｜教學練習用的虛構網頁：店名、商品、價格都是虛構的，不是真的店家。</footer>
+<script>
+const form = document.getElementById('order');
+const pick = b => {
+  form.querySelectorAll('.slots button').forEach(x => x.classList.toggle('on', x === b));
+  form.slot.value = b.dataset.slot;
+};
+form.querySelectorAll('.slots button').forEach(b => b.addEventListener('click', () => pick(b)));
+pick(form.querySelector('.slots button:not(:disabled)'));
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  form.querySelector('.done').textContent = '已送出：' + form.date.value + ' ' + form.slot.value + ' 取貨（練習網頁，不會真的送出）';
+});
+</script>
+</body>
+</html>
